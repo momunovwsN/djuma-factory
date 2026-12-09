@@ -1,0 +1,29 @@
+{
+  "name": "djuma-factory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Djuma Factory — каталог тортов и кухни чайханы с заказом в мессенджер",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/check.js",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "node --watch --env-file-if-exists=.env server/index.js",
+    "db:local": "node scripts/local-db.js start",
+    "db:local:stop": "node scripts/local-db.js stop",
+    "db:migrate": "node --env-file-if-exists=.env db/migrate.js",
+    "db:seed": "node --env-file-if-exists=.env db/migrate.js --seed",
+    "hash-password": "node scripts/hash-password.js",
+    "fonts": "node scripts/copy-fonts.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/unbounded": "^5.3.1"
+  }
+}

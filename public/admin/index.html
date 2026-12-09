@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка — Djuma Factory</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1e3a5f">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body class="admin">
+  <noscript><p class="notice">Для админки нужен JavaScript.</p></noscript>
+
+  <!-- Вход -->
+  <main class="login" id="login" hidden>
+    <form class="login-card" id="login-form">
+      <h1>Djuma Factory</h1>
+      <p class="muted">Вход для владельцев</p>
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="error-text" id="login-error" role="alert"></p>
+      <button class="btn btn-kok btn-block" type="submit">Войти</button>
+    </form>
+  </main>
+
+  <!-- Приложение -->
+  <div class="app" id="app" hidden>
+    <header class="app-bar">
+      <b class="app-title">Djuma Factory</b>
+      <nav class="app-nav" aria-label="Разделы админки">
+        <a href="#leads" data-view="leads">Заявки <span class="cart-count" id="new-count"></span></a>
+        <a href="#products" data-view="products">Товары</a>
+        <a href="#categories" data-view="categories">Категории</a>
+        <a href="#settings" data-view="settings">Настройки</a>
+      </nav>
+      <div class="app-actions">
+        <a class="btn btn-ghost btn-small" href="/" target="_blank">Сайт</a>
+        <button class="btn btn-ghost btn-small" type="button" id="logout">Выйти</button>
+      </div>
+    </header>
+
+    <main class="app-main" id="main">
+      <!-- Заявки -->
+      <section data-panel="leads" hidden>
+        <div class="panel-head">
+          <h1>Заявки</h1>
+          <div class="chips" role="group" aria-label="Фильтр">
+            <button class="chip" type="button" data-lead-filter="new" aria-pressed="true">Новые</button>
+            <button class="chip" type="button" data-lead-filter="all" aria-pressed="false">Все</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="sound"> Звук о новых</label>
+        </div>
+        <ul class="leads" id="leads"></ul>
+      </section>
+
+      <!-- Товары -->
+      <section data-panel="products" hidden>
+        <div class="panel-head">
+          <h1>Товары</h1>
+          <button class="btn btn-kok btn-small" type="button" id="add-product">Добавить товар</button>
+        </div>
+        <div class="filters">
+          <input class="input" type="search" id="p-search" placeholder="Поиск по названию" aria-label="Поиск по названию">
+          <select class="input" id="p-cat" aria-label="Категория"><option value="">Все категории</option></select>
+          <label class="switch"><input type="checkbox" id="p-off"> Только стоп-лист</label>
+        </div>
+        <p class="hint">Порядок меняется перетаскиванием за ⠿ (или стрелками ↑↓ на нём). Тумблер — «есть сегодня»: выключите, если товар закончился.</p>
+        <div id="products"></div>
+      </section>
+
+      <!-- Категории -->
+      <section data-panel="categories" hidden>
+        <div class="panel-head">
+          <h1>Категории</h1>
+          <button class="btn btn-kok btn-small" type="button" id="add-category">Добавить категорию</button>
+        </div>
+        <div id="categories"></div>
+      </section>
+
+      <!-- Настройки -->
+      <section data-panel="settings" hidden>
+        <div class="panel-head"><h1>Настройки</h1></div>
+        <form id="settings-form" class="settings" novalidate></form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Редактор товара: боковая панель -->
+  <dialog class="drawer" id="product-dialog" aria-labelledby="pd-title">
+    <form id="product-form" method="dialog" novalidate></form>
+  </dialog>
+
+  <dialog class="drawer drawer-narrow" id="category-dialog" aria-labelledby="cd-title">
+    <form id="category-form" method="dialog" novalidate></form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-text">
+    <form method="dialog" class="stack">
+      <p id="confirm-text"></p>
+      <div class="row">
+        <button class="btn btn-small" value="ok" id="confirm-ok">Удалить</button>
+        <button class="btn btn-ghost btn-small" value="cancel">Отмена</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

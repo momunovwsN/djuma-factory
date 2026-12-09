@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Товар | Djuma Factory</title>
+  <meta name="description" content="Халяль-торты, выпечка и кухня чайханы в Москве. Закажите на сайте и отправьте заказ в мессенджер.">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Djuma Factory">
+  <meta property="og:title" content="Товар | Djuma Factory">
+  <meta property="og:description" content="Халяль-торты, выпечка и кухня чайханы в Москве. Закажите на сайте и отправьте заказ в мессенджер.">
+  <meta property="og:image" content="/img/og.png">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <script type="module" src="/js/product.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="/"><b>Djuma Factory</b><span>халяль-кондитерская и чайхана</span></a>
+      <nav class="main-nav" aria-label="Основное меню">
+        <ul>
+          <li><a href="/catalog.html?s=confectionery">Кондитерская</a></li>
+          <li><a href="/catalog.html?s=kitchen">Кухня чайханы</a></li>
+          <li><a href="/#how">Как заказать</a></li>
+          <li><a href="/#visit">Адрес</a></li>
+        </ul>
+      </nav>
+      <a class="header-phone" href="tel:+79773518115" data-s-phone>+7 977 351-81-15</a>
+      <a class="icon-btn phone-icon" href="tel:+79773518115" data-s-tel aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" popovertarget="menu" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <a class="cart-link" href="/cart.html" data-cart-link aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-label">Корзина</span><span class="cart-count" data-cart-count></span></a>
+    </div>
+    <nav id="menu" popover class="menu-panel" aria-label="Меню">
+      <ul>
+        <li><a href="/catalog.html?s=confectionery">Кондитерская</a></li>
+        <li><a href="/catalog.html?s=kitchen">Кухня чайханы</a></li>
+        <li><a href="/#how">Как заказать</a></li>
+        <li><a href="/#visit">Адрес и часы</a></li>
+        <li><a href="/cart.html">Корзина</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Навигация"><a href="/catalog.html" id="crumb">Каталог</a></nav>
+      <noscript><p class="notice">Для каталога нужен JavaScript. Заказать можно по телефону <a href="tel:+79773518115">+7 977 351-81-15</a>.</p></noscript>
+      <div id="product"><div class="product"><div class="skeleton"></div><div class="skeleton"></div></div></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Заказы</h2>
+          <a class="footer-phone" href="tel:+79773518115" data-s-phone>+7 977 351-81-15</a>
+          <p class="mt-4">Звоните или пишите нам в мессенджер — ответим в рабочее время</p>
+        </div>
+        <div>
+          <h2>Где нас найти</h2>
+          <p data-s-address>Чайхана «Ассорти», м. Савёловская</p>
+          <p data-s-hours>Ежедневно 10:00–22:00</p>
+        </div>
+        <div>
+          <h2>Сайт</h2>
+          <ul class="footer-list">
+            <li><a href="/catalog.html">Каталог</a></li>
+            <li><a href="/privacy.html">Политика конфиденциальности</a></li>
+            <li><a data-s-instagram href="https://instagram.com/djuma_factory" rel="noopener">Instagram* @djuma_factory</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-note">
+        <p>© <span data-year>2026</span> Djuma Factory. Халяль, натуральные ингредиенты.</p>
+        <p>* Принадлежит компании Meta, признанной экстремистской и запрещённой в РФ.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

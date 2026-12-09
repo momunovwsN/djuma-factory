@@ -1,0 +1,103 @@
+@layer reset, tokens, base, layout, components, pages, utilities;
+
+@layer tokens {
+  /* Шрифты: только кириллица и латиница, variable — одно начертание на семейство */
+  @font-face {
+    font-family: 'Unbounded';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('/fonts/unbounded-cyrillic-wght-normal.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  @font-face {
+    font-family: 'Unbounded';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('/fonts/unbounded-cyrillic-ext-wght-normal.woff2') format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  @font-face {
+    font-family: 'Unbounded';
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    src: url('/fonts/unbounded-latin-wght-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Onest';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/onest-cyrillic-wght-normal.woff2') format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  @font-face {
+    font-family: 'Onest';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/onest-cyrillic-ext-wght-normal.woff2') format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  @font-face {
+    font-family: 'Onest';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/onest-latin-wght-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  :root {
+    /* Палитра — шесть цветов, всё остальное через color-mix */
+    --kok: #1e3a5f;        /* синий войлок */
+    --uryuk: #f0a33a;      /* урюк — действие */
+    --granat: #b3264c;     /* гранат — цена, ошибки */
+    --fistashka: #9cbf8a;  /* фисташка — «есть сегодня» */
+    --flour: #fafaf7;      /* мучной белый — фон */
+    --graphite: #22252b;   /* графит — текст */
+
+    --text: var(--graphite);
+    --text-muted: color-mix(in oklab, var(--graphite) 70%, var(--flour));
+    --line: color-mix(in oklab, var(--graphite) 14%, var(--flour));
+    --glass: color-mix(in oklab, var(--kok) 7%, var(--flour));
+    --glass-strong: color-mix(in oklab, var(--kok) 14%, var(--flour));
+    --kok-deep: color-mix(in oklab, var(--kok) 82%, black);
+    --kok-soft: color-mix(in oklab, var(--kok) 72%, var(--flour));
+    --fistashka-soft: color-mix(in oklab, var(--fistashka) 22%, var(--flour));
+    --uryuk-hover: color-mix(in oklab, var(--uryuk) 86%, var(--graphite));
+    --granat-soft: color-mix(in oklab, var(--granat) 10%, var(--flour));
+
+    --font-display: 'Unbounded', 'Trebuchet MS', sans-serif;
+    --font-text: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+    --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.08rem);
+    --step-1: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+    --step-2: clamp(1.35rem, 1.2rem + 0.7vw, 1.8rem);
+    --step-3: clamp(1.7rem, 1.4rem + 1.4vw, 2.6rem);
+    --step-4: clamp(2rem, 1.5rem + 2.6vw, 3.8rem);
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: clamp(3rem, 2rem + 5vw, 6rem);
+
+    --radius: 14px;
+    --radius-sm: 8px;
+    --gutter: clamp(16px, 4vw, 40px);
+    --max: 1240px;
+    --tap: 44px;
+    --focus: 0 0 0 3px var(--flour), 0 0 0 5px var(--kok);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+
+    color-scheme: light;
+  }
+}
